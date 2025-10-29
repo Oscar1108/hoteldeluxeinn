@@ -1,0 +1,102 @@
+# =========================
+# 🌸 SPRING BOOT / MAVEN
+# =========================
+target/
+!.mvn/wrapper/maven-wrapper.jar
+.mvn/
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.next
+release.properties
+
+# =========================
+# 🌿 GRADLE (si usas Gradle)
+# =========================
+.gradle/
+build/
+!gradle/wrapper/gradle-wrapper.jar
+
+# =========================
+# 💻 IDEs y editores
+# =========================
+# IntelliJ IDEA
+.idea/
+*.iml
+*.ipr
+*.iws
+out/
+
+# Eclipse
+.classpath
+.project
+.settings/
+
+# NetBeans
+/nbproject/private/
+/build/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+
+# VS Code
+.vscode/
+.history/
+
+# =========================
+# 📦 Dependencias / Node (si usas npm o frontend)
+# =========================
+node_modules/
+package-lock.json
+yarn.lock
+
+# =========================
+# ⚙️ Sistema operativo
+# =========================
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# =========================
+# 🔐 Archivos de configuración sensible
+# =========================
+application.properties
+application.yml
+.env
+*.env
+*.key
+*.pem
+*.crt
+*.cert
+*.p12
+
+# =========================
+# 🪵 Logs
+# =========================
+*.log
+logs/
+log/
+spring.log
+
+# =========================
+# 🧪 Test / cobertura
+# =========================
+/test-output/
+/surefire-reports/
+/jacoco.exec
+
+# =========================
+# 🖼️ Archivos temporales
+# =========================
+*.tmp
+*.swp
+*.bak
+*.orig
+*~
+
+# =========================
+# 🧰 Docker / Infra
+# =========================
+/docker-compose.override.yml
+/.dockerignore
