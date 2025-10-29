@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout/base :: layout (~{::title}, ~{::content})}">
+<head>
+  <title>Historial de visitas</title>
+</head>
+<body>
+<div th:fragment="content">
+
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h4 class="mb-0"><i class="bi bi-clock-history text-primary"></i> Historial de visitas</h4>
+    <a class="btn btn-outline-primary btn-sm" th:href="@{/}">
+      <i class="bi bi-house"></i> Home
+    </a>
+  </div>
+
+  <div class="card shadow-sm">
+    <div class="card-body">
+      <div class="table-responsive">
+        <table class="table table-sm table-hover align-middle classy-table">
+          <thead>
+          <tr>
+            <th>ID</th>
+            <th>Habitación</th>
+            <th>Check-In</th>
+            <th>Check-Out</th>
+            <th>Modalidad</th>
+            <th class="text-end">Base</th>
+            <th class="text-end">Extras</th>
+            <th class="text-end">Total</th>
+            <th></th>
+          </tr>
+          </thead>
+          <tbody>
+          <tr th:each="v : ${visits}">
+            <td th:text="${v.id}">1</td>
+            <td th:text="${v.room.number}">101</td>
+
+            <td th:text="${v.checkIn != null ? #temporals.format(v.checkIn, 'dd/MM/yyyy HH:mm') : '-'}">--/--/----</td>
+            <td th:text="${v.checkOut != null ? #temporals.format(v.checkOut, 'dd/MM/yyyy HH:mm') : '-'}">-</td>
+
+            <td>
+              <span class="badge rounded-pill"
+                    th:classappend="${v.modality.name()=='NOCHE'} ? ' text-bg-dark' : ' text-bg-primary' "
+                    th:text="${#strings.capitalize(v.modality.name().toLowerCase())}">
+                Rato
+              </span>
+            </td>
+
+            <td class="text-end" th:text="${#numbers.formatDecimal(v.baseAmount != null ? v.baseAmount : 0, 1, 2)}">0.00</td>
+            <td class="text-end" th:text="${#numbers.formatDecimal(v.extrasTotal != null ? v.extrasTotal : 0, 1, 2)}">0.00</td>
+            <td class="text-end" th:text="${#numbers.formatDecimal(v.totalAmount != null ? v.totalAmount : 0, 1, 2)}">0.00</td>
+
+            <td class="text-end">
+              <a class="btn btn-sm btn-outline-secondary" th:href="@{/visits/{id}(id=${v.id})}">
+                Abrir
+              </a>
+            </td>
+          </tr>
+
+          <tr th:if="${#lists.isEmpty(visits)}">
+            <td colspan="9" class="text-center text-muted py-4">No hay visitas registradas</td>
+          </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<body th:fragment="navbar">
+<nav class="navbar navbar-expand-lg navbar-dark shadow-sm" style="background:#0C66EA;">
+    <div class="container">
+        <a class="navbar-brand fw-semibold" th:href="@{/}">
+            <i class="bi bi-building"></i> Deluxe Inn
+        </a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div id="mainNav" class="collapse navbar-collapse">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item">
+                    <a class="nav-link" th:href="@{/}"><i class="bi bi-house"></i> Home</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" th:href="@{/closures}"><i class="bi bi-calendar-check"></i> Cierres diarios</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" th:href="@{/visits}"><i class="bi bi-door-open"></i> Visitas</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" th:href="@{/products}"><i class="bi bi-bag"></i> Productos</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" th:href="@{/rooms}"><i class="bi bi-columns-gap"></i> Habitaciones</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+</body>
+</html>

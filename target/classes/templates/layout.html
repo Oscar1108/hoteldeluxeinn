@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Hotel Deluxe Inn</title>
+  <style>
+    body{font-family:sans-serif;background:#f8f9fa;margin:0}
+    .nav{background:#222;color:#fff;padding:12px 16px;display:flex;justify-content:space-between}
+    .nav a{color:#fff;text-decoration:none;margin-left:8px}
+    .container{max-width:1000px;margin:20px auto;padding:0 12px}
+    .card{background:#fff;border:1px solid #e5e7eb;border-radius:12px;box-shadow:0 1px 2px rgba(0,0,0,0.05);margin-bottom:16px}
+    .card .body{padding:16px}
+    table{width:100%;border-collapse:collapse}
+    th,td{border:1px solid #e5e7eb;padding:8px;text-align:left}
+    th{background:#f1f5f9}
+    .btn{display:inline-block;padding:6px 10px;border:1px solid #334155;border-radius:6px;background:#334155;color:#fff;text-decoration:none}
+    .btn-outline{background:#fff;color:#334155}
+    .row{display:flex;gap:16px;flex-wrap:wrap}
+    .col{flex:1 1 300px}
+    .mt{margin-top:12px}
+    .mb{margin-bottom:12px}
+    .alert{padding:10px;border-radius:6px;background:#e6fffa;border:1px solid #99f6e4}
+  </style>
+</head>
+<body>
+<div class="nav">
+  <div><a th:href="@{/}">Hotel Deluxe Inn</a></div>
+  <div><a th:href="@{/visits}">Visitas</a></div>
+</div>
+
+<!-- Fragmento de layout con parámetro 'content' -->
+<main class="container" th:fragment="content(content)">
+  <div th:if="${msg}" class="alert" th:text="${msg}"></div>
+  <!-- Inserta el contenido que envían las vistas (por ej. home.html) -->
+  <div th:insert="${content}">Contenido</div>
+</main>
+</body>
+</html>

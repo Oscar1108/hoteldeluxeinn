@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout/base :: layout (~{::title}, ~{::content})}">
+<head>
+    <title>Detalle de visita</title>
+</head>
+<body>
+<div th:fragment="content">
+
+    <!-- Encabezado -->
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h4 class="mb-0"><i class="bi bi-door-open text-primary"></i> Detalle de visita</h4>
+        <a class="btn btn-outline-primary btn-sm" th:href="@{/}">
+            <i class="bi bi-house"></i> Home
+        </a>
+    </div>
+
+    <!-- Información principal -->
+    <div class="card shadow-sm mb-4">
+        <div class="card-body">
+            <div class="row g-3">
+                <div class="col-md-3">
+                    <div class="stat">
+                        <div class="label">ID</div>
+                        <div class="value" th:text="${visit.id}">1</div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stat">
+                        <div class="label">Habitación</div>
+                        <div class="value" th:text="${visit.room.number}">101</div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stat">
+                        <div class="label">Modalidad</div>
+                        <span class="badge rounded-pill px-3 py-2"
+                              th:classappend="${visit.modality.name()=='NOCHE'} ? ' text-bg-dark' : ' text-bg-primary' "
+                              th:text="${#strings.capitalize(visit.modality.name().toLowerCase())}">
+              Rato
+            </span>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stat">
+                        <div class="label">Entrada</div>
+                        <div class="value" th:text="${#temporals.format(visit.checkIn, 'dd/MM/yyyy HH:mm')}">--/--/----</div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stat">
+                        <div class="label">Salida</div>
+                        <div class="value" th:text="${visit.checkOut != null ? #temporals.format(visit.checkOut, 'dd/MM/yyyy HH:mm') : '-'}">-</div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stat">
+                        <div class="label">Base</div>
+                        <div class="value">$<span th:text="${#numbers.formatDecimal(visit.baseAmount,1,2)}">0.00</span></div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stat">
+                        <div class="label">Extras</div>
+                        <div class="value">$<span th:text="${#numbers.formatDecimal(visit.extrasTotal,1,2)}">0.00</span></div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stat">
+                        <div class="label">Total</div>
+                        <div class="value text-success fw-bold">$<span th:text="${#numbers.formatDecimal(visit.totalAmount,1,2)}">0.00</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Agregar consumo -->
+    <div class="card shadow-sm mb-4">
+        <div class="card-body">
+            <h5 class="card-title mb-3"><i class="bi bi-bag-plus text-primary"></i> Agregar producto a la visita</h5>
+            <form class="row gy-2 gx-3 align-items-end" th:action="@{/visits/{id}/add(id=${visit.id})}" method="post">
+                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+
+                <div class="col-sm-4">
+                    <label class="form-label">Producto</label>
+                    <select class="form-select" name="productId" required>
+                        <option value="" disabled selected>Seleccione un producto</option>
+                        <option th:each="p : ${products}" th:value="${p.id}" th:text="${p.name}"></option>
+                    </select>
+                </div>
+                <div class="col-sm-2">
+                    <label class="form-label">Cantidad</label>
+                    <input type="number" class="form-control" name="qty" min="1" required>
+                </div>
+                <div class="col-auto">
+                    <button type="submit" class="btn btn-primary px-4">
+                        <i class="bi bi-plus-circle"></i> Agregar
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Consumos registrados -->
+    <div class="card shadow-sm mb-4">
+        <div class="card-body">
+            <h5 class="card-title mb-3"><i class="bi bi-cart-check text-primary"></i> Consumos registrados</h5>
+            <div class="table-responsive">
+                <table class="table table-sm table-hover align-middle classy-table">
+                    <thead>
+                    <tr>
+                        <th>Producto</th>
+                        <th class="text-center">Cantidad</th>
+                        <th class="text-end">Precio</th>
+                        <th class="text-end">Total</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="o : ${orders}">
+                        <td th:text="${o.product.name}">Agua</td>
+                        <td class="text-center" th:text="${o.quantity}">1</td>
+                        <td class="text-end" th:text="${#numbers.formatDecimal(o.unitPrice,1,2)}">1.00</td>
+                        <td class="text-end" th:text="${#numbers.formatDecimal(o.lineTotal,1,2)}">1.00</td>
+                    </tr>
+                    <tr th:if="${#lists.isEmpty(orders)}">
+                        <td colspan="4" class="text-center text-muted py-4">No hay consumos registrados</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Botón de salida -->
+    <div class="text-center">
+        <form th:action="@{/visits/{id}/checkout(id=${visit.id})}" method="post">
+            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+            <button type="submit" class="btn btn-danger px-4">
+                <i class="bi bi-door-closed"></i> Registrar salida
+            </button>
+        </form>
+    </div>
+
+</div>
+</body>
+</html>

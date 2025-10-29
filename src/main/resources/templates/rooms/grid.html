@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout/base :: layout (~{::title}, ~{::content})}">
+<head>
+    <title>Habitaciones</title>
+</head>
+<body>
+<div th:fragment="content">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h4 class="mb-0"><i class="bi bi-grid-3x3-gap text-primary"></i> Habitaciones</h4>
+        <div class="small text-muted">
+            <span class="badge text-bg-primary">Libre</span>
+            <span class="badge text-bg-danger">Ocupada</span>
+        </div>
+    </div>
+
+    <div class="room-grid">
+        <div class="room-seat"
+             th:each="r : ${rooms}"
+             th:classappend="${activeVisitByRoom[r.id]} != null ? ' occ' : ' free'">
+            <div class="num" th:text="${'H-' + r.number}">H-01</div>
+
+            <div class="tag"
+                 th:text="${activeVisitByRoom[r.id]} != null ? 'OCUPADA' : 'DISPONIBLE'">DISPONIBLE</div>
+
+            <div class="mt-2">
+                <!-- Si está ocupada, abre la visita; si está libre, abre Home con formulario -->
+                <a class="btn btn-sm"
+                   th:classappend="${activeVisitByRoom[r.id]} != null ? ' btn-outline-danger' : ' btn-outline-primary'"
+                   th:href="${activeVisitByRoom[r.id]} != null
+              ? @{/visits/{id}(id=${activeVisitByRoom[r.id]})}
+              : @{/(roomNumber=${r.number})}">
+                    <i class="bi"
+                       th:classappend="${activeVisitByRoom[r.id]} != null ? ' bi-door-open' : ' bi-plus-circle'"></i>
+                    <span th:text="${activeVisitByRoom[r.id]} != null ? 'Abrir visita' : 'Nuevo Registro'">Acción</span>
+                </a>
+
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

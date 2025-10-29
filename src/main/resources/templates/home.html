@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout/base :: layout (~{::title}, ~{::content})}">
+<head>
+    <title>Inicio</title>
+</head>
+<body>
+<div th:fragment="content">
+
+    <!-- Tarjeta de cierre del día -->
+    <div class="card shadow-sm mb-3">
+        <div class="card-body">
+            <h5 class="card-title mb-3"><i class="bi bi-cash-coin text-primary"></i> Cierre del día (hoy)</h5>
+            <div class="row g-3">
+                <div class="col-md-3">
+                    <div class="stat">
+                        <div class="label">Ingresos base</div>
+                        <div class="value" th:text="${#numbers.formatDecimal(base,1,2)}">0.00</div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stat">
+                        <div class="label">Extras</div>
+                        <div class="value" th:text="${#numbers.formatDecimal(extras,1,2)}">0.00</div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stat">
+                        <div class="label">Total</div>
+                        <div class="value" th:text="${#numbers.formatDecimal(total,1,2)}">0.00</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Nuevo check-in -->
+    <div class="card shadow-sm mb-4">
+        <div class="card-body">
+            <h5 class="card-title mb-3"><i class="bi bi-plus-circle text-primary"></i> Nuevo Check-in</h5>
+            <form class="row gy-2 gx-3 align-items-end" th:action="@{/visits/checkin}" method="post">
+                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+
+                <div class="col-sm-3">
+                    <label class="form-label">Habitación</label>
+                   <!-- <input type="number" class="form-control" name="roomNumber" placeholder="Ej: 12" required>-->
+                    <input type="number"
+                           name="roomNumber"
+                           placeholder="Ej: 1"
+                           required
+                           th:value="${prefRoomNumber}">
+
+                </div>
+
+                <div class="col-sm-3">
+                    <label class="form-label">Modalidad</label>
+                    <select class="form-select" name="modality" required>
+                        <option value="RATO">Rato</option>
+                        <option value="NOCHE">Noche</option>
+                    </select>
+                </div>
+
+                <div class="col-auto">
+                    <button class="btn btn-primary px-4" type="submit">
+                        <i class="bi bi-play-fill"></i> Iniciar
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Visitas de hoy -->
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+                <h5 class="card-title mb-0"><i class="bi bi-list-check text-primary"></i> Visitas de hoy</h5>
+                <a class="btn btn-outline-primary btn-sm" th:href="@{/visits}">
+                    <i class="bi bi-box-arrow-up-right"></i> Ver historial
+                </a>
+            </div>
+
+            <div class="table-responsive">
+                <table class="table table-sm table-hover align-middle classy-table">
+                    <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Hab.</th>
+                        <th>Check-In</th>
+                        <th>Check-Out</th>
+                        <th>Modalidad</th>
+                        <th class="text-end">Base</th>
+                        <th class="text-end">Extras</th>
+                        <th class="text-end">Total</th>
+                        <th></th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="v : ${todayVisits}">
+                        <td th:text="${v.id}">1</td>
+                        <td th:text="${v.room.number}">101</td>
+                        <td th:text="${#temporals.format(v.checkIn, 'dd/MM/yyyy HH:mm')}">--/--/----</td>
+                        <td th:text="${v.checkOut != null ? #temporals.format(v.checkOut, 'dd/MM/yyyy HH:mm') : '-'}">-</td>
+                        <td>
+              <span class="badge rounded-pill"
+                    th:classappend="${v.modality.name()=='NOCHE'} ? ' text-bg-dark' : ' text-bg-primary' "
+                    th:text="${#strings.capitalize(v.modality.name().toLowerCase())}">
+                Rato
+              </span>
+                        </td>
+                        <td class="text-end" th:text="${#numbers.formatDecimal(v.baseAmount,1,2)}">0.00</td>
+                        <td class="text-end" th:text="${#numbers.formatDecimal(v.extrasTotal,1,2)}">0.00</td>
+                        <td class="text-end" th:text="${#numbers.formatDecimal(v.totalAmount,1,2)}">0.00</td>
+                        <td class="text-end">
+                            <a class="btn btn-sm btn-outline-secondary" th:href="@{/visits/{id}(id=${v.id})}">
+                                Abrir
+                            </a>
+                        </td>
+                    </tr>
+                    <tr th:if="${#lists.isEmpty(todayVisits)}">
+                        <td colspan="9" class="text-center text-muted py-4">No hay visitas hoy</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+</body>
+</html>
