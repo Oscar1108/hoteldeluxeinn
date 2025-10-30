@@ -7,37 +7,11 @@
 <body>
 <div th:fragment="content">
 
-    <!-- Tarjeta de cierre del día -->
-    <div class="card shadow-sm mb-3">
-        <div class="card-body">
-            <h5 class="card-title mb-3"><i class="bi bi-cash-coin text-primary"></i> Cierre del día (hoy)</h5>
-            <div class="row g-3">
-                <div class="col-md-3">
-                    <div class="stat">
-                        <div class="label">Ingresos base</div>
-                        <div class="value" th:text="${#numbers.formatDecimal(base,1,2)}">0.00</div>
-                    </div>
-                </div>
-                <div class="col-md-3">
-                    <div class="stat">
-                        <div class="label">Extras</div>
-                        <div class="value" th:text="${#numbers.formatDecimal(extras,1,2)}">0.00</div>
-                    </div>
-                </div>
-                <div class="col-md-3">
-                    <div class="stat">
-                        <div class="label">Total</div>
-                        <div class="value" th:text="${#numbers.formatDecimal(total,1,2)}">0.00</div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
 
     <!-- Nuevo check-in -->
     <div class="card shadow-sm mb-4">
         <div class="card-body">
-            <h5 class="card-title mb-3"><i class="bi bi-plus-circle text-primary"></i> Nuevo Check-in</h5>
+            <h5 class="card-title mb-3"><i class="bi bi-plus-circle text-primary"></i> Nuevo Registro</h5>
             <form class="row gy-2 gx-3 align-items-end" th:action="@{/visits/checkin}" method="post">
                 <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
 
@@ -84,9 +58,9 @@
                     <thead>
                     <tr>
                         <th>ID</th>
-                        <th>Hab.</th>
-                        <th>Check-In</th>
-                        <th>Check-Out</th>
+                        <th>Habitacion</th>
+                        <th>Entrada</th>
+                        <th>Salida</th>
                         <th>Modalidad</th>
                         <th class="text-end">Base</th>
                         <th class="text-end">Extras</th>
