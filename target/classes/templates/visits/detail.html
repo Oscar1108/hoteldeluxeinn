@@ -86,13 +86,20 @@
                     <label class="form-label">Producto</label>
                     <select class="form-select" name="productId" required>
                         <option value="" disabled selected>Seleccione un producto</option>
-                        <option th:each="p : ${products}" th:value="${p.id}" th:text="${p.name}"></option>
+                        <!-- Solo activos: el controlador ya manda la lista filtrada -->
+                        <option th:each="p : ${products}"
+                                th:value="${p.id}"
+                                th:text="${p.name + ' - $' + #numbers.formatDecimal(p.price,1,2)}">
+                        </option>
                     </select>
+                    <div class="form-text">Solo se muestran productos activos.</div>
                 </div>
+
                 <div class="col-sm-2">
                     <label class="form-label">Cantidad</label>
-                    <input type="number" class="form-control" name="qty" min="1" required>
+                    <input type="number" class="form-control" name="qty" min="1" value="1" required>
                 </div>
+
                 <div class="col-auto">
                     <button type="submit" class="btn btn-primary px-4">
                         <i class="bi bi-plus-circle"></i> Agregar

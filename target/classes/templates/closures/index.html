@@ -103,6 +103,39 @@
         </div>
     </div>
 
+    <!-- Productos vendidos en el período -->
+    <div class="row g-3 mt-2">
+        <div class="col-12">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h6 class="card-title">Productos vendidos (período)</h6>
+                    <div class="table-responsive">
+                        <table class="table table-sm table-hover align-middle">
+                            <thead>
+                            <tr>
+                                <th>Producto</th>
+                                <th class="text-end">Cantidad</th>
+                                <th class="text-end">Monto</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            <tr th:each="p : ${soldProducts}">
+                                <td th:text="${p['name']}">Producto</td>
+                                <td class="text-end" th:text="${p['qty']}">0</td>
+                                <td class="text-end" th:text="${#numbers.formatDecimal(p['amount'],1,2)}">0.00</td>
+                            </tr>
+                            <tr th:if="${#lists.isEmpty(soldProducts)}">
+                                <td colspan="3" class="text-center text-muted py-3">No hay ventas de productos en el período.</td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
     <!-- Chart.js UMD + inicialización -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4/dist/chart.umd.min.js"></script>
 

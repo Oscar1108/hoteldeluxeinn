@@ -27,7 +27,7 @@ public class VisitService {
     return (modality == Modality.NOCHE) ? 15.0 : 12.0;
   }
 
-  /** Check-in: recibe ENUM directamente y lo guarda tal cual */
+  /** Check-in: recibe ENUM directamente y lo guarda tal cual (en mayúsculas) */
   @Transactional
   public Visit checkIn(Room room, Modality modality) {
     Modality finalMod = (modality != null) ? modality : Modality.RATO;
@@ -35,18 +35,25 @@ public class VisitService {
     Visit v = new Visit();
     v.setRoom(room);
     v.setCheckIn(LocalDateTime.now());
-    // 🔥 Forzar guardado en MAYÚSCULAS
+    // Forzar guardado en MAYÚSCULAS (defensivo)
     v.setModality(Modality.valueOf(finalMod.name().toUpperCase()));
-    v.setBaseAmount(finalMod == Modality.NOCHE ? 15.0 : 12.0);
+    v.setBaseAmount(computeBase(finalMod));
     v.setExtrasTotal(0.0);
     v.setTotalAmount(v.getBaseAmount());
     return visitRepo.save(v);
   }
 
-
   /** Agregar producto y recalcular totales (sin tocar modalidad ni base) */
   @Transactional
   public Visit addOrder(Visit visit, Product p, int qty) {
+    // Validaciones defensivas
+    if (!Boolean.TRUE.equals(p.getActive())) {
+      throw new IllegalArgumentException("No se puede agregar un producto INACTIVO a la visita: " + p.getId());
+    }
+    if (qty <= 0) {
+      throw new IllegalArgumentException("Cantidad inválida");
+    }
+
     double price = (p.getPrice() != null) ? p.getPrice() : 0.0;
     double lineTotal = price * qty;
 

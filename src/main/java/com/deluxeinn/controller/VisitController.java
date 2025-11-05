@@ -14,6 +14,8 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
+import java.util.List;
+
 @Controller
 @RequestMapping("/visits")
 public class VisitController {
@@ -48,8 +50,14 @@ public class VisitController {
   public String detail(@PathVariable Long id, Model model) {
     Visit v = visitRepo.findById(id)
             .orElseThrow(() -> new IllegalArgumentException("Visita no encontrada: " + id));
+
+    // Solo productos activos (si active es null lo tratamos como inactivo)
+    List<Product> activeProducts = productRepo.findAll().stream()
+            .filter(p -> Boolean.TRUE.equals(p.getActive()))
+            .toList();
+
     model.addAttribute("visit", v);
-    model.addAttribute("products", productRepo.findAll());
+    model.addAttribute("products", activeProducts);
     model.addAttribute("orders", orderRepo.findByVisitId(id));
     return "visits/detail";
   }
@@ -74,10 +82,22 @@ public class VisitController {
                          @RequestParam Long productId,
                          @RequestParam int qty,
                          RedirectAttributes ra) {
+
     Visit visit = visitRepo.findById(id)
             .orElseThrow(() -> new IllegalArgumentException("Visita no encontrada: " + id));
     Product product = productRepo.findById(productId)
             .orElseThrow(() -> new IllegalArgumentException("Producto no encontrado: " + productId));
+
+    // Validaciones en controlador (además de las del servicio)
+    if (!Boolean.TRUE.equals(product.getActive())) {
+      ra.addFlashAttribute("msg",
+              "El producto \"" + product.getName() + "\" está INACTIVO y no puede agregarse.");
+      return "redirect:/visits/" + id;
+    }
+    if (qty <= 0) {
+      ra.addFlashAttribute("msg", "La cantidad debe ser mayor a 0.");
+      return "redirect:/visits/" + id;
+    }
 
     visitService.addOrder(visit, product, qty);
     ra.addFlashAttribute("msg", "Producto agregado correctamente.");
@@ -85,7 +105,6 @@ public class VisitController {
   }
 
   /** Check-out (no cambia modalidad ni base) */
-  // VisitController.java
   @PostMapping("/{id}/checkout")
   public String checkout(@PathVariable Long id, RedirectAttributes ra) {
     Visit v = visitRepo.findById(id).orElseThrow();
@@ -94,5 +113,4 @@ public class VisitController {
     // 👉 volver al Home:
     return "redirect:/";
   }
-
 }
