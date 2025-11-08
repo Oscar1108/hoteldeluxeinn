@@ -14,4 +14,6 @@ public interface VisitRepository extends JpaRepository<Visit, Long> {
 
   // si te resulta útil abrir la activa:
   Optional<Visit> findFirstByRoomIdAndCheckOutIsNull(Long roomId);
+
+
 }
